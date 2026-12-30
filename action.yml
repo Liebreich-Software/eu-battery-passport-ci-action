@@ -1,5 +1,5 @@
 name: "EU Battery Passport 2027 (Annex XIII) CI Gate"
-description: "Zero-egress Reg. (EU) 2023/1542 Annex XIII Battery Passport validator (GS1 GTIN-14 Mod-10, V*Ah physics, CFP A-E, Art. 8 2031/2036 recycled content, SHA-256, CWE-1236 CSV)."
+description: "Zero-egress EU Battery Reg. 2023/1542 Annex XIII CI gate: GTIN-14, CFP A-E, Art. 8 recycled content & CSV."
 author: "Liebreich Software"
 branding:
   icon: "battery-charging"
