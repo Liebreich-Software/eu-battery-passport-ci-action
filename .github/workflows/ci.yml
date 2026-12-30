@@ -34,12 +34,18 @@ jobs:
           output-dir: out-pass
           require-art8-2031: "true"
       - name: Verify PASS outputs, SHA-256 & artifacts
+        env:
+          OUT_COMPLIANT: ${{ steps.batt.outputs.all-compliant }}
+          OUT_COMPLIANT_SKUS: ${{ steps.batt.outputs.compliant-skus }}
+          OUT_FAILED_SKUS: ${{ steps.batt.outputs.failed-skus }}
+          OUT_ART8_SKUS: ${{ steps.batt.outputs.art8-2031-ready-skus }}
+          OUT_MANIFEST_SHA: ${{ steps.batt.outputs.manifest-sha256 }}
         run: |
-          test "${{ steps.batt.outputs.all-compliant }}" = "true"
-          test "${{ steps.batt.outputs.compliant-skus }}" = "3"
-          test "${{ steps.batt.outputs.failed-skus }}" = "0"
-          test "${{ steps.batt.outputs.art8-2031-ready-skus }}" = "3"
-          echo "${{ steps.batt.outputs.manifest-sha256 }}" | grep -qE '^[0-9a-f]{64}$'
+          test "${OUT_COMPLIANT}" = "true"
+          test "${OUT_COMPLIANT_SKUS}" = "3"
+          test "${OUT_FAILED_SKUS}" = "0"
+          test "${OUT_ART8_SKUS}" = "3"
+          printf '%s\n' "${OUT_MANIFEST_SHA}" | grep -qE '^[0-9a-f]{64}$'
           test -f out-pass/validated-passports.json
           test -f out-pass/battery-passports.csv
 
