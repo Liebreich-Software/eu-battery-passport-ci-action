@@ -1,0 +1,60 @@
+name: CI — EU Battery Passport 2027 (Annex XIII) Action
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Unit, Jail & Security Tests (Node 20)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run RED -> GREEN test suite (0 dependencies)
+        run: npm test
+
+  compliant-lmt-ev-pass:
+    name: Action E2E — Compliant LMT/EV/Industrial Manifest PASS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run local action on compliant 3-SKU manifest (Art. 8 2031 strict)
+        id: batt
+        uses: ./
+        with:
+          input-file: examples/compliant_lmt_ev_manifest.json
+          output-dir: out-pass
+          require-art8-2031: "true"
+      - name: Verify PASS outputs, SHA-256 & artifacts
+        run: |
+          test "${{ steps.batt.outputs.all-compliant }}" = "true"
+          test "${{ steps.batt.outputs.compliant-skus }}" = "3"
+          test "${{ steps.batt.outputs.failed-skus }}" = "0"
+          test "${{ steps.batt.outputs.art8-2031-ready-skus }}" = "3"
+          echo "${{ steps.batt.outputs.manifest-sha256 }}" | grep -qE '^[0-9a-f]{64}$'
+          test -f out-pass/validated-passports.json
+          test -f out-pass/battery-passports.csv
+
+  invalid-gtin-and-recycled-red-gate:
+    name: Action E2E — Invalid GTIN-14 & Art. 8 Recycled Content RED Gate Proof
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify live RED exit=1 on invalid GTIN-14, physics & Art. 8 2031
+        run: |
+          set +e
+          node src/cli.js --input examples/invalid_gtin_and_recycled_manifest.json --require-art8-2031 true --output-dir out-red
+          rc=$?
+          set -e
+          echo "RED battery gate exit code: $rc"
+          test "$rc" -eq 1
+          grep -q "Mod-10 check digit" out-red/validated-passports.json
+          grep -q "Art. 8 recycled content minimums" out-red/validated-passports.json

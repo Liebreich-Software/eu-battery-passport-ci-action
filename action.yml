@@ -1,0 +1,46 @@
+name: "EU Battery Passport 2027 (Annex XIII) CI Gate"
+description: "Zero-egress Reg. (EU) 2023/1542 Annex XIII Battery Passport validator (GS1 GTIN-14 Mod-10, V*Ah physics, CFP A-E, Art. 8 2031/2036 recycled content, SHA-256, CWE-1236 CSV)."
+author: "Liebreich Software"
+branding:
+  icon: "battery-charging"
+  color: "green"
+inputs:
+  input-file:
+    description: "Path to Battery Passport SKU manifest (.json or .csv) inside workspace."
+    required: true
+  output-dir:
+    description: "Output directory inside workspace for validated passport JSON, CWE-1236 CSV, and Markdown summary."
+    required: false
+    default: "battery-passport-audit"
+  require-art8-2031:
+    description: "Exit code 1 if any SKU falls below Art. 8(2) Aug 18, 2031 minimum recycled content shares (Co 16%, Pb 85%, Li 6%, Ni 6%)."
+    required: false
+    default: "false"
+  resolver-base-url:
+    description: "Clean HTTPS resolver base URL used to materialize GS1 Digital Link URIs (/01/<GTIN-14>/21/<SERIAL>)."
+    required: false
+    default: "https://liebreichsoftware.com/apps/battery-passport"
+  write-summary:
+    description: "Append SKU compliance matrix, Art. 8 readiness, and SHA-256 digests to $GITHUB_STEP_SUMMARY."
+    required: false
+    default: "true"
+outputs:
+  all-compliant:
+    description: "'true' if all SKUs pass Annex XIII validation (and Art. 8 2031 if required), else 'false'."
+  total-skus:
+    description: "Total battery SKUs evaluated."
+  compliant-skus:
+    description: "Number of Annex XIII compliant battery SKUs."
+  failed-skus:
+    description: "Number of non-compliant battery SKUs."
+  art8-2031-ready-skus:
+    description: "Number of compliant SKUs already meeting Aug 18, 2031 Art. 8 recycled content minimums."
+  manifest-sha256:
+    description: "64-hex SHA-256 digest of the validated passport manifest."
+  json-report-path:
+    description: "Path to generated validated-passports.json."
+  csv-report-path:
+    description: "Path to generated CWE-1236-safe battery-passports.csv."
+runs:
+  using: "node20"
+  main: "src/index.js"

@@ -1,0 +1,32 @@
+{
+  "name": "eu-battery-passport-ci-action",
+  "version": "1.0.0",
+  "description": "Zero-egress EU Battery Regulation (EU) 2023/1542 Annex XIII Passport Validator & CI Gate (Feb 18, 2027) — GS1 GTIN-14 Mod-10, electrical physics, Carbon Footprint A-E, Art. 8 2031/2036 recycled content, SHA-256 digest, CWE-1236 CSV, 0 deps.",
+  "main": "src/index.js",
+  "bin": {
+    "eu-battery-passport-audit": "./src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test tests/battery_action.test.mjs"
+  },
+  "keywords": [
+    "eu-battery-passport",
+    "reg-2023-1542",
+    "annex-xiii",
+    "digital-product-passport",
+    "gs1-digital-link",
+    "gtin-14",
+    "github-action",
+    "zero-egress"
+  ],
+  "author": "Liebreich Software <support@liebreichsoftware.com>",
+  "license": "Apache-2.0",
+  "homepage": "https://liebreichsoftware.com/tools/eu-battery-passport-generator/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Liebreich-Software/eu-battery-passport-ci-action.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
