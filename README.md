@@ -2,6 +2,7 @@
 
 [![CI — EU Battery Passport 2027 (Annex XIII) Action](https://github.com/Liebreich-Software/eu-battery-passport-ci-action/actions/workflows/ci.yml/badge.svg)](https://github.com/Liebreich-Software/eu-battery-passport-ci-action/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-Install%20Action-238636.svg)](https://github.com/marketplace/actions/eu-battery-passport-2027-annex-xiii-ci-gate)
 
 > **EU Battery Regulation (`Reg. (EU) 2023/1542`, Annex XIII — Mandatory Enforcement: 18 February 2027)**
 > Zero-egress Node.js 20 GitHub Action & CLI validating **LMT, EV & Industrial (`> 2 kWh`, Art. 77)** battery SKU manifests in CI: **GS1 GTIN-14 Mod-10 check digits**, **GS1 Digital Link URIs (`/01/<GTIN-14>/21/<SERIAL>`)**, **electrical physics (`V × Ah / 1000 ≈ kWh`)**, **Carbon Footprint (`kg CO₂e/kWh` + Class `A–E`)**, **Art. 8 `2031`/`2036` recycled-content minimums (`Co/Pb/Li/Ni`)**, **EU-27 EORI & non-EU Authorized Rep**, deterministic **SHA-256 digests**, and **OWASP CWE-1236 safe CSV** — with **0 runtime dependencies** and **0 network egress**.
